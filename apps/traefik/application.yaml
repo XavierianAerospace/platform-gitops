@@ -8,8 +8,8 @@ metadata:
 spec:
   project: default
   source:
+    repoURL: 'https://github.io'
     chart: traefik
-    repoURL: https://github.io
     targetRevision: 34.0.0
     helm:
       values: |
@@ -18,11 +18,9 @@ spec:
         service:
           type: LoadBalancer
   destination:
-    server: https://default.svc
+    server: 'https://kubernetes.default.svc'
     namespace: infrastructure
   syncPolicy:
     automated:
       prune: true
       selfHeal: true
-    syncOptions:
-      - CreateNamespace=true
