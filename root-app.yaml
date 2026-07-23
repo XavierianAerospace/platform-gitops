@@ -6,7 +6,7 @@ metadata:
 spec:
   project: default
   source:
-    repoURL: git@github.com:XavierianAerospace/platform-gitops.git
+    repoURL: https://github.com
     targetRevision: main
     path: apps
     directory:
