@@ -1,14 +1,12 @@
 apiVersion: argoproj.io/v1alpha1
 kind: Application
 metadata:
-  name: xae-traefik  # <-- Cambiamos el nombre aquí para romper el caché
+  name: xae-traefik
   namespace: argocd
-  finalizers:
-    - resources-finalizer.argoproj.io
 spec:
   project: default
   source:
-    repoURL: 'https://github.io'
+    repoURL: https://github.io
     chart: traefik
     targetRevision: 34.0.0
     helm:
@@ -18,10 +16,9 @@ spec:
         service:
           type: LoadBalancer
   destination:
-    server: 'https://kubernetes.default.svc'
+    server: https://default.svc
     namespace: infrastructure
   syncPolicy:
     automated:
       prune: true
       selfHeal: true
-
